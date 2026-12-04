@@ -1,0 +1,66 @@
+# Pipeline de execução MANUAL (opensquad): /opensquad run midia
+# Reproduz um ciclo completo com o Head de Performance presente na tela.
+# Em produção, cada agente roda pela sua routine no Paperclip (ver pipeline/data/schedule.md)
+# e a aprovação do step 05 acontece como Board Approval no Paperclip.
+# Lúcia Lições (learning) não entra no ciclo manual: roda pela routine semanal/mensal.
+
+name: "Ciclo de Mídia — execução manual"
+steps:
+  - id: step-01-health-consolidation
+    file: steps/step-01-health-consolidation.md
+    type: agent
+    agent: guardian
+    execution: subagent
+    model_tier: powerful
+    outputFile: squads/midia/output/guardian-daily.md
+
+  - id: step-02-performance-diagnosis
+    file: steps/step-02-performance-diagnosis.md
+    type: agent
+    agent: analyst
+    execution: subagent
+    model_tier: powerful
+    inputFile: squads/midia/output/guardian-daily.md
+    outputFile: squads/midia/output/analyst-diagnosis.md
+
+  - id: step-03-optimization-plan
+    file: steps/step-03-optimization-plan.md
+    type: agent
+    agent: strategist
+    execution: subagent
+    model_tier: powerful
+    inputFile: squads/midia/output/analyst-diagnosis.md
+    outputFile: squads/midia/output/strategist-plan.md
+
+  - id: step-04-supervisor-review
+    file: steps/step-04-supervisor-review.md
+    type: agent
+    agent: supervisor
+    execution: inline
+    inputFile: squads/midia/output/strategist-plan.md
+    outputFile: squads/midia/output/supervisor-routing.md
+    on_reject: step-03-optimization-plan
+
+  - id: step-05-head-approval
+    file: steps/step-05-head-approval.md
+    type: checkpoint
+    outputFile: squads/midia/output/head-decisions.md
+
+  - id: step-06-execute-changes
+    file: steps/step-06-execute-changes.md
+    type: agent
+    agent: executor
+    execution: inline
+    inputFile: squads/midia/output/head-decisions.md
+    outputFile: squads/midia/output/executor-log.md
+
+  - id: step-07-executive-report
+    file: steps/step-07-executive-report.md
+    type: agent
+    agent: supervisor
+    execution: inline
+    inputFile: squads/midia/output/executor-log.md
+    outputFile: squads/midia/output/executive-report.md
+
+checkpoints:
+  - step-05-head-approval

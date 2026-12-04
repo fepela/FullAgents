@@ -1,0 +1,7 @@
+path,displayName,icon,title,role,execution
+./agents/guardian.agent.md,Gustavo Guardião,🛡️,Media Guardian,Pacing e saúde operacional de todas as contas,subagent
+./agents/analyst.agent.md,Dora Dados,📊,Media Analyst,Diagnóstico diário de performance contra o plano,subagent
+./agents/strategist.agent.md,Estela Estratégia,♟️,Media Strategist,Plano semanal de otimização com recomendações fundamentadas,subagent
+./agents/supervisor.agent.md,Sérgio Supervisão,🎯,Media Supervisor,Coordena o squad; revisa; classifica N1/N2/N3; abre approvals; relatório executivo,inline
+./agents/executor.agent.md,Igor Implementa,⚙️,Media Executor,Executa o autorizado nas plataformas e registra no FullDash,inline
+./agents/learning.agent.md,Lúcia Lições,📚,Media Learning,Avalia otimizações maduras e consolida aprendizados e benchmarks,subagent

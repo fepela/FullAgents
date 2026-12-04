@@ -1,0 +1,45 @@
+squad:
+  code: midia
+  name: "Squad de Mídia — Full Connect Key"
+  description: "Guardião, Analista, Estrategista, Supervisor, Executor e Learning operando todos os clientes do FullDash contra o plano de mídia aprovado, com aprovações do Head de Performance no Paperclip."
+  icon: "🎯"
+  version: "1.0.0"
+  created: "2026-12-04"
+  language: "Português (Brasil)"
+  runtime:
+    production: paperclip        # routines e approvals: ver paperclip/ e pipeline/data/schedule.md
+    manual: opensquad            # /opensquad run midia — ciclo completo com checkpoint de aprovação na tela
+  agents:
+    - guardian
+    - analyst
+    - strategist
+    - supervisor
+    - executor
+    - learning
+
+skills:
+  - web_search
+  - web_fetch
+  # Conectores MCP exigidos (claude.ai): FullDash (leitura + registrar_otimizacao), Meta Ads (escrita).
+  # Google Ads: sem escrita completa — passo a passo manual.
+
+data:
+  - pipeline/data/fulldash-protocol.md
+  - pipeline/data/autonomy-rules.md
+  - pipeline/data/schedule.md
+  - pipeline/data/domain-framework.md
+  - pipeline/data/quality-criteria.md
+  - pipeline/data/output-examples.md
+  - pipeline/data/anti-patterns.md
+  - pipeline/data/research-brief.md
+
+pipeline:
+  entry: pipeline/pipeline.yaml
+  steps:
+    - step-01-health-consolidation
+    - step-02-performance-diagnosis
+    - step-03-optimization-plan
+    - step-04-supervisor-review
+    - step-05-head-approval
+    - step-06-execute-changes
+    - step-07-executive-report

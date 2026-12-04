@@ -1,0 +1,99 @@
+{
+  "_comment": "Routines do Squad de Mídia. Campos conforme a API de Routines do Paperclip (title, description, assigneeAgentId, priority, status, concurrencyPolicy, catchUpPolicy) e trigger {kind, label, enabled, cronExpression, timezone}. 'assigneeAgent' é o slug do agente: troque pelo assigneeAgentId real após importar a empresa. Criar com status 'paused' e ativar no go-live.",
+  "timezone": "America/Sao_Paulo",
+  "routines": [
+    {
+      "title": "Guardian · pulso horário (comercial)",
+      "assigneeAgent": "guardian",
+      "description": "Execute a tarefa health-check (squads/midia/agents/guardian/tasks/health-check.md). Rodada enxuta: só reporte o que mudou desde a última rodada.",
+      "priority": "high",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "seg-sex 8h-19h de hora em hora", "enabled": true, "cronExpression": "0 8-19 * * 1-5", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Guardian · pulso 3h (fora do comercial)",
+      "assigneeAgent": "guardian",
+      "description": "Execute a tarefa health-check (squads/midia/agents/guardian/tasks/health-check.md). Rodada enxuta: só reporte o que mudou desde a última rodada.",
+      "priority": "high",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [
+        { "kind": "schedule", "label": "seg-sex madrugada e noite", "enabled": true, "cronExpression": "0 0,3,6,21 * * 1-5", "timezone": "America/Sao_Paulo" },
+        { "kind": "schedule", "label": "fim de semana a cada 3h", "enabled": true, "cronExpression": "0 */3 * * 0,6", "timezone": "America/Sao_Paulo" }
+      ]
+    },
+    {
+      "title": "Guardian · consolidado diário 7h",
+      "assigneeAgent": "guardian",
+      "description": "Execute a tarefa daily-consolidation (squads/midia/agents/guardian/tasks/daily-consolidation.md) e salve em squads/midia/output/guardian-daily.md.",
+      "priority": "high",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "todo dia 7h", "enabled": true, "cronExpression": "0 7 * * *", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Analyst · diagnóstico diário 8h",
+      "assigneeAgent": "analyst",
+      "description": "Execute a tarefa daily-diagnosis (squads/midia/agents/analyst/tasks/daily-diagnosis.md) a partir de squads/midia/output/guardian-daily.md e salve em squads/midia/output/analyst-diagnosis.md.",
+      "priority": "medium",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "todo dia 8h", "enabled": true, "cronExpression": "0 8 * * *", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Learning · avaliação semanal (sex 7h30)",
+      "assigneeAgent": "learning",
+      "description": "Execute a tarefa evaluate-optimizations em modo semanal (squads/midia/agents/learning/tasks/evaluate-optimizations.md) e salve em squads/midia/output/learning-report.md.",
+      "priority": "medium",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "sexta 7h30", "enabled": true, "cronExpression": "30 7 * * 5", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Learning · consolidação mensal",
+      "assigneeAgent": "learning",
+      "description": "Execute a tarefa evaluate-optimizations em modo mensal e atualize squads/midia/_memory/benchmarks.md.",
+      "priority": "low",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "dia 1 às 8h", "enabled": true, "cronExpression": "0 8 1 * *", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Strategist · plano semanal (seg 9h)",
+      "assigneeAgent": "strategist",
+      "description": "Execute a tarefa weekly-optimization-plan em modo plano (squads/midia/agents/strategist/tasks/weekly-optimization-plan.md) e salve em squads/midia/output/strategist-plan.md. Mencione o Supervisor ao concluir.",
+      "priority": "high",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "segunda 9h", "enabled": true, "cronExpression": "0 9 * * 1", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Strategist · revisão intermediária (qua 9h)",
+      "assigneeAgent": "strategist",
+      "description": "Execute a tarefa weekly-optimization-plan em modo revisão. Só proponha ajustes com evidência nova.",
+      "priority": "medium",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "quarta 9h", "enabled": true, "cronExpression": "0 9 * * 3", "timezone": "America/Sao_Paulo" }]
+    },
+    {
+      "title": "Supervisor · rodada diária 9h30",
+      "assigneeAgent": "supervisor",
+      "description": "Execute review-and-route e depois executive-report (squads/midia/agents/supervisor/tasks/). Segunda = revisão estratégica; quarta = acompanhamento; sexta = fechamento semanal com aprendizados; demais dias = diário. Publique o relatório executivo como comentário nesta tarefa.",
+      "priority": "high",
+      "status": "paused",
+      "concurrencyPolicy": "coalesce_if_active",
+      "catchUpPolicy": "skip_missed",
+      "triggers": [{ "kind": "schedule", "label": "todo dia 9h30", "enabled": true, "cronExpression": "30 9 * * *", "timezone": "America/Sao_Paulo" }]
+    }
+  ]
+}

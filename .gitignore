@@ -1,0 +1,5 @@
+node_modules/
+dashboard/node_modules/
+_opensquad/_browser_profile/
+.env
+*.log
